@@ -1,54 +1,77 @@
-[![🇻🇳 Tiếng Việt](https://img.shields.io/badge/Language-Ti%E1%BA%BFng%20Vi%E1%BB%87t-1e293b?style=flat-square)](README-VI.md)
+# Gmail Web Client
 
-# Gmail Web Client (Google Apps Script)
+[![Platform](https://img.shields.io/badge/platform-Google%20Apps%20Script-4285F4)](Code.gs)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-A Google Apps Script web interface and JSON POST API for reading Gmail messages (`inbox` and `spam`) with PIN authentication and optional subject/sender filtering.
+A lightweight Google Apps Script web interface for reading your own Gmail inbox and spam folders, with optional sender/subject filtering and an existing JSON endpoint.
 
-<p align="center">
-  <img src="image.png" alt="Preview" width="800" />
-</p>
+[Tiếng Việt](README-VI.md) · [Issues](https://github.com/lowji194/GmailWebClient/issues)
 
-## Files
+![Gmail Web Client preview](image.png)
 
-- **`Code.gs`**: Apps Script backend handling Gmail queries, filtering, and POST API endpoints.
-- **`index.html`**: Web interface for reading emails after PIN verification.
+## Features
 
-## API Usage
+- Browse inbox and spam messages from a single browser interface.
+- Inspect message subject, sender, date and content.
+- Set a retrieval limit and refresh the displayed list.
+- Optional subject and sender filtering in the Apps Script backend.
+- PIN-based application checks in addition to the deployment's access controls.
 
-Send a `POST` request to your deployed Apps Script Web App URL:
+## Architecture
 
-```json
-{
-  "pin": "123456",
-  "limit": 10,
-  "type": "inbox"
-}
+```text
+Browser interface (index.html)
+       |
+Google Apps Script (Code.gs)
+       |
+Gmail service (authorized Google account)
 ```
 
-- `pin`: Access PIN matching `PIN` in `Code.gs` (change the default `"123456"` before deploying)
-- `limit`: Maximum number of messages returned (default `100`)
-- `type`: `"inbox"` or `"spam"`
+| File | Responsibility |
+| --- | --- |
+| Code.gs | Gmail queries, filtering, authorization checks and JSON responses |
+| index.html | Message list, sign-in screen and content display |
+| image.png | Existing interface screenshot |
 
-Example test with `curl`:
+## Requirements
 
-```bash
-curl -X POST https://script.google.com/macros/s/.../exec \
-  -H "Content-Type: application/json" \
-  -d '{"pin":"123456","limit":10,"type":"inbox"}'
-```
+- A Google account with Gmail and Apps Script access.
+- Permission to access the mailbox being used.
+- A private Apps Script deployment restricted to authorized users.
 
-## Deployment
+## Setup for personal use
 
-1. Open [script.google.com](https://script.google.com) and create a new project.
-2. Add `Code.gs` and `index.html`.
-3. Click **Deploy > New deployment > Web app** (`Execute as: Me`, `Who has access: Anyone`).
+Create a project at [Google Apps Script](https://script.google.com/), review the backend and HTML files, and add them to the project. Review all access settings and replace any sample PIN before evaluating the app. Use your own test mailbox and keep deployment access restricted to yourself or explicitly authorized users.
+
+Google may ask for Gmail permissions when the script runs. Review these permissions carefully.
+
+## Data and behavior
+
+The backend supports inbox and spam queries. Results contain message metadata and content, and the interface renders the returned messages. The retrieval limit is applied at the thread-query layer, so the number of individual messages may exceed the requested thread count.
+
+Filtering is optional. The existing PIN configuration is not a substitute for Google account authorization or a properly authenticated deployment.
+
+## Security and privacy
+
+> [!IMPORTANT]
+> Email content is private. Do not expose this application as an anonymous public web service.
+
+Keep the script project and deployment private. Do not commit a real PIN, mailbox export or message contents. Treat email HTML as untrusted; review the rendering behavior before deploying beyond a personal test environment. This project is not a production-hardened email gateway.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Authorization error | Review Apps Script account permissions |
+| PIN rejected | Verify your own local configuration |
+| Missing messages | Check folder selection, filters and retrieval limit |
+| Empty web interface | Check script deployment version and execution history |
+| Quota error | Review Apps Script/Gmail service limits |
+
+## Contributing
+
+Use a test mailbox with synthetic messages and include a sanitized execution error, the Apps Script deployment type and steps to reproduce. Never attach actual correspondence or access credentials.
 
 ## License
 
-Released under the [MIT License](LICENSE).
-
-## Contact
-
-- **Website:** [theloi.io.vn](https://theloi.io.vn)
-- **Telegram:** [@theloi194](https://t.me/theloi194)
-- **Facebook:** [Lowji194](https://facebook.com/Lowji194)
+[MIT](LICENSE). Independent project by [lowji194](https://theloi.io.vn), not affiliated with Google.
