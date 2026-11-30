@@ -72,6 +72,51 @@ Keep the script project and deployment private. Do not commit a real PIN, mailbo
 
 Use a test mailbox with synthetic messages and include a sanitized execution error, the Apps Script deployment type and steps to reproduce. Never attach actual correspondence or access credentials.
 
+## Configuration reference
+
+| Setting | Meaning |
+| --- | --- |
+| PIN | Application PIN; change any example value before evaluating |
+| PIN_EXPIRY_DAYS | Declared duration of 30 days; not currently enforced by the existing logic |
+| filterEnabled | Enables optional sender/subject filtering; default false |
+
+The historical filter examples include promotional/newsletter subjects and sample no-reply/marketing senders. Update the rules for your own test mailbox rather than treating them as universal classifications.
+
+## JSON contract (synthetic example)
+
+The existing backend accepts a POST body with pin, limit (default 100 threads) and type (inbox or spam). Keep the deployment restricted to an authenticated owner; do not publish an anonymous mailbox endpoint.
+
+Example response structure using fictional message data:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "example-id",
+      "from": "Example Sender <sender@example.com>",
+      "subject": "Example subject",
+      "date": "27-07-2025, 09:32",
+      "snippet": "Example preview",
+      "isUnread": false,
+      "html": "<p>Example message</p>"
+    }
+  ]
+}
+```
+
+Errors are returned with success set to false and an error message. The existing implementation also contains a markAsRead helper; check the current interface for how it is invoked.
+
+### Private deployment verification
+
+In the Apps Script editor, create a web-app deployment restricted to the intended owner or approved users. Review the Execute as setting and the Gmail authorization prompt. Open the resulting deployment from your authorized account, test inbox/spam selection with synthetic mail, and inspect the execution history. Do not use the anonymous-access setting described in the historical README.
+
 ## License
 
 [MIT](LICENSE). Independent project by [lowji194](https://theloi.io.vn), not affiliated with Google.
+
+## Support the project
+
+If this project is useful, consider starring the repository, reporting issues or supporting ongoing development.
+
+<p align="center"><a href="https://theloi.io.vn"><img src="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg" alt="Support the maintainer" width="240"></a></p>
