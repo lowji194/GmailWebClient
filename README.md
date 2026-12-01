@@ -120,3 +120,5 @@ In the Apps Script editor, create a web-app deployment restricted to the intende
 If this project is useful, consider starring the repository, reporting issues or supporting ongoing development.
 
 <p align="center"><a href="https://theloi.io.vn"><img src="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg" alt="Support the maintainer" width="240"></a></p>
+
+<p align="center"><sub>Support via <strong>PayPal</strong> (<code>theloi194@gmail.com</code>) · <strong>VietinBank</strong> (<code>0963159294</code>) · <strong>USDT BEP20</strong> — <a href="https://theloi.io.vn/pay/">theloi.io.vn/pay</a></sub></p>
