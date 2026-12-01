@@ -119,6 +119,16 @@ In the Apps Script editor, create a web-app deployment restricted to the intende
 
 If this project is useful, consider starring the repository, reporting issues or supporting ongoing development.
 
-<p align="center"><a href="https://theloi.io.vn"><img src="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg" alt="Support the maintainer" width="240"></a></p>
+---
 
-<p align="center"><sub>Support via <strong>PayPal</strong> (<code>theloi194@gmail.com</code>) · <strong>VietinBank</strong> (<code>0963159294</code>) · <strong>USDT BEP20</strong> — <a href="https://theloi.io.vn/pay/">theloi.io.vn/pay</a></sub></p>
+## ☕ Buy me a coffee
+
+If you find this project useful, consider buying me a coffee to support its maintenance and development. Thank you!
+
+| Method | Details | Notes |
+| :--- | :--- | :--- |
+| **PayPal** | `theloi194@gmail.com` | International donation |
+| **Bank Transfer (Vietnam)** | **VietinBank** · `0963159294` · **Nguyễn Thế Lợi** | Verify recipient name before sending |
+| **USDT (Crypto)** | `0x51b43240b2f863a4c3697c710819814c8b39b158` | **BNB Smart Chain (BEP20)** only |
+
+> Full details & QR code: [theloi.io.vn/pay](https://theloi.io.vn/pay/)
