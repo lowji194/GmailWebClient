@@ -4,7 +4,7 @@
 
 Ứng dụng Google Apps Script để đọc email từ Gmail (hộp thư đến và spam) qua giao diện HTML hoặc API, hỗ trợ lọc email theo tiêu đề/người gửi.
 <p align="center">
-  <img src="image.png" alt="Ảnh minh hoạ" width="800" />
+  <img src="docs/screenshots/gmail-inbox.png" alt="Hộp thư với dữ liệu mẫu" width="800" />
 </p>
 
 ## Cấu trúc file

@@ -7,7 +7,11 @@ A lightweight Google Apps Script web interface for reading your own Gmail inbox 
 
 [Tiếng Việt](README-VI.md) · [Issues](https://github.com/lowji194/GmailWebClient/issues)
 
-![Gmail Web Client preview](image.png)
+![Inbox with demo data](docs/screenshots/gmail-inbox.png)
+
+![Message preview with demo data](docs/screenshots/gmail-message.png)
+
+![Spam tab with demo data](docs/screenshots/gmail-spam.png)
 
 ## Features
 
@@ -31,7 +35,7 @@ Gmail service (authorized Google account)
 | --- | --- |
 | Code.gs | Gmail queries, filtering, authorization checks and JSON responses |
 | index.html | Message list, sign-in screen and content display |
-| image.png | Existing interface screenshot |
+| docs/screenshots/ | Interface screenshots with demo data |
 
 ## Requirements
 
